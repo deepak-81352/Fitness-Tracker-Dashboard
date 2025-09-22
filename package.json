@@ -1,0 +1,26 @@
+{
+  "name": "fitness-tracker-dashboard",
+  "version": "1.0.0",
+  "description": "A simple fitness tracker dashboard with Node.js backend and HTML, CSS, JS frontend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "fitness",
+    "tracker",
+    "dashboard",
+    "nodejs",
+    "express"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

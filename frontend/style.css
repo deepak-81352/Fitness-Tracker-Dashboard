@@ -1,0 +1,40 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f4f4f9;
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+}
+
+.form-container {
+  margin: 20px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+}
+
+table {
+  margin: 20px auto;
+  border-collapse: collapse;
+  width: 80%;
+  background: #fff;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+th {
+  background: #333;
+  color: white;
+}
+
+button {
+  cursor: pointer;
+}
