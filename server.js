@@ -1,60 +1,48 @@
-const express = require("express");
-const cors = require("cors");
-const path = require("path");
+const express = require('express');
+const path = require('path');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5000;
 
+// Middleware
+app.use(bodyParser.json());
 app.use(cors());
-app.use(express.json());
 
-// Serve frontend files
-app.use(express.static(path.join(__dirname, "frontend")));
-
-// In-memory storage
+// In-memory storage (you can later replace with database)
 let activities = [];
-let goals = { calories: null, duration: null };
+let goals = { steps: 10000, calories: 2000 };
 
 // API routes
-app.post("/api/activities", (req, res) => {
-  const { type, duration, calories } = req.body;
-  if (!type || !duration || !calories)
-    return res.status(400).json({ error: "All fields required" });
-
-  const newActivity = {
-    id: activities.length + 1,
-    type,
-    duration: parseInt(duration),
-    calories: parseInt(calories),
-    date: new Date()
-  };
-  activities.push(newActivity);
-  res.json(newActivity);
+app.get('/api/activities', (req, res) => {
+  res.json(activities);
 });
 
-app.get("/api/activities", (req, res) => {
-  res.json(activities.sort((a, b) => b.date - a.date));
+app.post('/api/activities', (req, res) => {
+  const activity = req.body;
+  activities.push(activity);
+  res.json({ message: 'Activity added!', activity });
 });
 
-app.delete("/api/activities/:id", (req, res) => {
-  const id = parseInt(req.params.id);
-  activities = activities.filter(a => a.id !== id);
-  res.json({ message: "Deleted", id });
-});
-
-app.post("/api/goals", (req, res) => {
-  const { calories, duration } = req.body;
-  goals.calories = calories ? parseInt(calories) : null;
-  goals.duration = duration ? parseInt(duration) : null;
+app.get('/api/goals', (req, res) => {
   res.json(goals);
 });
 
-app.get("/api/goals", (req, res) => {
-  res.json(goals);
+app.post('/api/goals', (req, res) => {
+  goals = req.body;
+  res.json({ message: 'Goals updated!', goals });
 });
 
-// Catch-all route: serve index.html
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "frontend", "index.html"));
+// ✅ Serve frontend (important for Render!)
+app.use(express.static(path.join(__dirname, 'frontend')));
+
+// For React/SPA or direct navigation
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
-app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
