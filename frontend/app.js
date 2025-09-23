@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:5001/api";
+const API_URL = "https://fitness-tracker-api.onrender.com/api";
+
 let chart; // global chart
 
 // ✅ Add Activity
